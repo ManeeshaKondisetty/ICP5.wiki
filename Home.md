@@ -56,3 +56,47 @@ SourceCode: [HTML](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5ToDo
 
 SourceCode: [TypeScript](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5ToDoApp/src/app/app.component.ts)
 
+
+***
+### **Task-2:**
+In this task a timer can be set for any event.
+User can provide the Event name and the Event date, after which the timer will count down until the event's day.
+
+
+
+![](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5Countdown/src/assets/image1.png)
+
+When the user enters the date and event the count down begins.
+
+![](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5Countdown/src/assets/img2.png)
+
+
+If the user enters a date from the past, An error message will be shown.
+
+![](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5Countdown/src/assets/img3.png)
+
+Below is the code snippet to check the past date.
+
+```
+ticking = () => {
+    let subtractDates = Date.parse(this.selecteddate) - Date.now();
+    if (subtractDates < 0) {
+      clearInterval(this.timer);
+      this.remainingTime = 'Past Date, please select future dates for the event.';
+      return;
+    }
+```
+
+This is the code used to format countdown timer string.
+
+```
+    this.remainingTime = `${d} days  ${h} hours  ${m} minutes  ${Math.floor(subtractDates / 1000)} seconds`;
+
+```
+
+SourceCode: [CSS](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5Countdown/src/app/app.component.css)
+
+SourceCode:[HTML](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5Countdown/src/app/app.component.html)
+
+SourceCode:[ANGULAR](https://github.com/ManeeshaKondisetty/ICP5/blob/main/ICP5Countdown/src/app/app.component.ts)
+
